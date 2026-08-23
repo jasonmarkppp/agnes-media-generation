@@ -63,16 +63,13 @@ AGNES_API_KEY=sk-你的key
 
 ## 🎬 效果演示
 
-<details>
-<summary>👉 点开看看实际生成的效果</summary>
+下面这张图就是**用这个 Skill 免费生成的**（提示词：*赛博朋克雨夜城市夜景，霓虹灯闪烁，潮湿街道倒影，电影感构图*）：
 
-**图片**：赛博朋克雨夜城市（1024×1536）
+<p align="center">
+  <img src="demo/agnes_image_1.png" alt="AGNES 免费生成的赛博朋克雨夜城市" width="420">
+</p>
 
-**视频**：猫咪在沙滩散步（5 秒）
-
-*（Demo 图片和视频在仓库的 demo 目录里，也可以自己跑一条试试）*
-
-</details>
+> 想自己生成一条？照着上面三步装好，对你的智能体说「画一张赛博朋克雨夜城市」，几秒钟就能得到一张类似的。
 
 ---
 
@@ -115,7 +112,9 @@ A：90% 是 Key 没填对，检查一下 `scripts/.env` 里的 Key 有没有多�
 
 ## 📄 License
 
-MIT —— 随便用，随便改，随便分享。
+[MIT License](LICENSE) —— 随便用，随便改，随便分享，署名即可。
+
+> 版权归 `jasonmarkppp`（2026），详见仓库里的 [`LICENSE`](LICENSE) 文件。
 
 ---
 

@@ -10,13 +10,18 @@ venv/
 .env.local
 .env.*.local
 
-# 生成产物
+# 生成产物（自动生成的临时文件，不提交）
 *.png
 *.jpg
 *.jpeg
 *.mp4
+*.webp
 agnes_image_*.png
 agnes_video_*.mp4
+
+# 但 demo/ 目录下的演示文件是要提交的，以上通配对它们失效
+!demo/
+!demo/**
 
 # IDE / 系统
 .vscode/
