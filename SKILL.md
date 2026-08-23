@@ -1,0 +1,123 @@
+---
+name: agnes-media-generation
+description: >
+  通过 AGNES AI API 生成图片和视频。
+  支持文生图（agnes-image-2.0-flash，免费）和文生视频（agnes-video-v2.0，免费）。
+  触发词：生成图片、生成视频、文生图、文生视频、agnes。
+version: 1.0.0
+author: custom
+---
+
+# AGNES 媒体生成技能
+
+通过 AGNES AI 平台生成图片和视频内容。
+
+## 支持的模型
+
+| 类型 | 模型 ID | 说明 | 价格 |
+|------|---------|------|------|
+| 图片生成 | `agnes-image-2.0-flash` | 文生图，快速高质量 | **免费** |
+| 视频生成 | `agnes-video-v2.0` | 文生视频，免费！ | **免费** |
+
+## API 端点
+
+- **图片生成**: `POST /v1/images/generations`
+- **视频生成**: `POST /v1/videos`
+- **状态查询**: `GET /agnesapi?video_id=<VIDEO_ID>`
+
+## 使用方式
+
+### 图片生成
+
+```bash
+python scripts/agnes_media.py image "prompt描述" [选项]
+```
+
+**参数:**
+- `prompt`: 图片描述（必填）
+- `--model`, `-m`: 模型（默认 agnes-image-2.0-flash）
+- `--size`, `-s`: 尺寸（默认 1024x1024，可选 1024x1536, 1536x1024）
+- `--n`: 生成数量（默认 1）
+- `--output-dir`, `-o`: 输出目录（默认当前目录）
+
+**示例:**
+```bash
+# 生成风景图
+python scripts/agnes_media.py image "A beautiful mountain landscape at sunset"
+
+# 生成多图
+python scripts/agnes_media.py image "Abstract art" --n 2 --size 1024x1536
+```
+
+### 视频生成
+
+```bash
+python scripts/agnes_media.py video "prompt描述" [选项]
+```
+
+**参数:**
+- `prompt`: 视频描述（必填）
+- `--model`, `-m`: 模型（默认 agnes-video-v2.0）
+- `--width`, `-W`: 宽度（默认 1152）
+- `--height`, `-H`: 高度（默认 768）
+- `--frames`, `-f`: 帧数（默认 121，需满足 8n+1 规则，最大 441）
+- `--fps`: 帧率（默认 24）
+- `--max-wait`: 最大等待时间（秒，默认 180）
+- `--output-dir`, `-o`: 输出目录（默认当前目录）
+
+**示例:**
+```bash
+# 文生视频
+python scripts/agnes_media.py video "A cat walking on the beach at sunset"
+
+# 自定义尺寸
+python scripts/agnes_media.py video "Scenic drone footage" --width 1920 --height 1080
+```
+
+## 输出格式
+
+脚本输出 JSON 到 stdout：
+
+**图片生成成功:**
+```json
+{
+  "status": "success",
+  "images": ["C:\\path\\to\\agnes_image_1.png"],
+  "raw": {...}
+}
+```
+
+**视频生成成功:**
+```json
+{
+  "status": "success",
+  "video_url": "https://...",
+  "video_path": "C:\\path\\to\\agnes_video.mp4",
+  "task_id": "task_xxx",
+  "raw": {...}
+}
+```
+
+**失败时:**
+```json
+{
+  "error": "错误信息",
+  "status_code": 400
+}
+```
+
+生成结果会自动下载到 `--output-dir` 指定目录。
+
+## 注意事项
+
+1. **代理设置**: 脚本内已处理代理绕过，直接调用 API
+2. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
+3. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
+4. **依赖**: 需要 `requests` 库
+5. **API 额度**: 图片和视频生成目前都免费
+
+## 依赖安装
+
+```bash
+pip install requests
+```
