@@ -1,129 +1,122 @@
-# AGNES Media Generation Skill
+<p align="center">
+  <img src="https://img.shields.io/badge/价格-完全免费-brightgreen" alt="免费">
+  <img src="https://img.shields.io/badge/图片+视频+大模型-一站式-blue" alt="一站式">
+  <img src="https://img.shields.io/badge/跨平台-任意智能体都能用-orange" alt="跨平台">
+</p>
 
-通过 AGNES AI API 免费生成图片和视频。支持文生图、文生视频、图生视频、关键帧动画。
+# 🎨 AGNES 媒体生成 Skill
 
-## 🎯 核心卖点
+**一句话，免费生成图片、视频。不用下载 App，不用充会员。**
 
-- **图片生成免费**：agnes-image-2.0-flash（$0/张）
-- **视频生成免费**：agnes-video-v2.0（$0/秒）
-- **大模型免费**：agnes-2.0-flash 文本生成
-- **任何智能体都能用**：WorkBuddy、Claude Code、Cursor、其他 Agent 框架
+别人家的 AI 画图、AI 做视频，一个月几十块甚至上百块。这个工具，**完全免费**，图片、视频、大模型三种能力全都有。
 
-## 📦 快速安装
+---
 
-### 一键安装
+## ✨ 能干什么？
 
-**Windows:**
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
+| 你说一句话 | 它给你 |
+|-----------|--------|
+| "画一张赛博朋克城市的夜景" | 🖼️ 一张图片 |
+| "生成一个猫咪在沙滩散步的视频" | 🎬 一段视频 |
+| "把这张图改成国风插画" | 🖼️ 编辑后的图片 |
 
-**Mac / Linux:**
-```bash
-bash install.sh
-```
+**就这么简单。** 你负责想创意，它负责干活。
 
-### GitHub 克隆（开发者）
+---
+
+## 🚀 三步开始（2 分钟搞定）
+
+### 第 1 步：下载
+
+把整个文件夹放到你的智能体 skills 目录（以 WorkBuddy 为例）：
 
 ```bash
 git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
   ~/.workbuddy/skills/agnes-media-generation
+```
 
+### 第 2 步：一键安装
+
+```bash
 cd ~/.workbuddy/skills/agnes-media-generation
 
-# Windows
+# Windows 用户
 powershell -ExecutionPolicy Bypass -File install.ps1
-# Mac / Linux
+
+# Mac 用户
 bash install.sh
 ```
 
-安装脚本会自动：安装依赖 → 生成 `scripts/.env` 配置模板 → 提示你填入 API Key。
+### 第 3 步：填一个 Key
 
-## 🔑 配置 API Key
+打开 `scripts/.env` 文件，把里面那行改成你自己的：
 
-脚本按以下顺序查找你的 API Key：
-
-1. **环境变量** `AGNES_API_KEY`
-2. **本地文件** `scripts/.env`（推荐）
-
-首次使用前，复制模板并填入你自己的 Key：
-
-```bash
-# Windows
-copy scripts\.env.example scripts\.env
-# Mac / Linux
-cp scripts/.env.example scripts/.env
-```
-
-编辑 `scripts/.env`：
 ```
 AGNES_API_KEY=sk-你的key
 ```
 
-> **API Key 获取地址**：https://www.agnes-ai.com （登录后进入 API Key 管理页面）
-> `.env` 已被 `.gitignore` 排除，不会被提交到 Git，安全。
+> Key 去哪领？去 [agnes-ai.com](https://www.agnes-ai.com) 注册，进「API Key」页面复制一个就行，**免费**。
 
-## 🚀 使用方式
-
-### 命令行使用
-
-```bash
-# 生成图片
-python scripts/agnes_media.py image "prompt描述" --size 1024x1024
-
-# 生成视频
-python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
-```
-
-### 在 WorkBuddy 中使用
-
-直接对话即可：
-- "生成一张赛博朋克城市的图片"
-- "生成一个猫咪在沙滩散步的视频"
-- "文生图：一只可爱的猫咪"
-- "文生视频：日落时分的海边"
-
-### 在其他智能体中使用
-
-将整个 skill 目录复制到任意支持自定义工具的 AI 智能体（如 Claude Code、Cursor）即可。
-
-## 📝 支持的模型
-
-| 类型 | 模型 ID | 说明 | 价格 |
-|------|---------|------|------|
-| 图片生成 | `agnes-image-2.0-flash` | 文生图，快速高质量 | **免费** |
-| 视频生成 | `agnes-video-v2.0` | 文生视频，免费！ | **免费** |
-| 文本生成 | `agnes-2.0-flash` | 大语言模型 | **免费** |
-
-## 🔧 API 端点
-
-- **图片生成**: `POST https://apihub.agnes-ai.com/v1/images/generations`
-- **视频创建**: `POST https://apihub.agnes-ai.com/v1/videos`
-- **状态查询**: `GET https://apihub.agnes-ai.com/agnesapi?video_id=<VIDEO_ID>`
-
-## ⚠️ 注意事项
-
-1. **API Key 安全**: 不硬编码在代码里，通过 `.env` 或环境变量注入
-2. **代理设置**: 脚本内已处理代理绕过，直接调用 API
-3. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
-4. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
-5. **免费额度**: 图片和视频生成目前都免费，但可能随时调整
-
-## 📚 文档
-
-- [SKILL.md](./SKILL.md) - 技能说明文档
-- [Script 代码](./scripts/agnes_media.py) - Python 脚本
-- [安装说明](./Skill安装说明.md) - 详细安装教程
-
-## 📄 License
-
-MIT License
-
-## 🙏 致谢
-
-- AGNES AI 提供免费的图片、视频和大模型 API
-- WorkBuddy 提供技能集成平台
+搞定！现在对你的智能体说「画一张夕阳下的雪山」，它就会开始工作了。
 
 ---
 
-*Last Updated: 2026-08-23*
+## 🎬 效果演示
+
+<details>
+<summary>👉 点开看看实际生成的效果</summary>
+
+**图片**：赛博朋克雨夜城市（1024×1536）
+
+**视频**：猫咪在沙滩散步（5 秒）
+
+*（Demo 图片和视频在仓库的 demo 目录里，也可以自己跑一条试试）*
+
+</details>
+
+---
+
+## 💡 为什么选它？
+
+- **💰 真免费** —— 图片 $0/张，视频 $0/秒，大模型也免费。不用充钱，随便玩。
+- **🧩 一站式** —— 图片、视频、大模型，一个工具全包了，不用东装一个西装一个。
+- **🔌 哪儿都能用** —— 不只是 WorkBuddy，Claude Code、Cursor、任何 AI 智能体都能装。
+- **🔒 你的 Key 你做主** —— 用你自己的账号，数据不外泄，安心。
+
+---
+
+## ⚠️ 说点实在的
+
+天下没有完美的免费午餐，这个工具也一样：
+
+- **画质一般** —— 够用，但不是电影级，别拿它做商业大片。
+- **高峰期要排队** —— 视频生成有时会限流，多等一会儿就好。
+- **免费可能随时变** —— 现在免费，以后说不准，且用且珍惜。
+
+**适合谁？** 想体验 AI 创作的学生、想给内容配图的自媒体、想快速出 Demo 的开发者。**不适合谁？** 追求顶级画质的专业团队。
+
+---
+
+## 🙋 常见问题
+
+**Q：真的完全免费吗？**
+A：对，图片和视频现在都是 $0，注册就能用。
+
+**Q：我不会代码，能用吗？**
+A：照着上面三步做就行，就是复制粘贴，不用写代码。
+
+**Q：生成的图/视频能商用吗？**
+A：建议去 agnes-ai.com 看下他们的服务条款再决定。
+
+**Q：报错了怎么办？**
+A：90% 是 Key 没填对，检查一下 `scripts/.env` 里的 Key 有没有多空格、少字符。
+
+---
+
+## 📄 License
+
+MIT —— 随便用，随便改，随便分享。
+
+---
+
+*如果这个工具帮到了你，点个 ⭐ 让更多人看到它。*
