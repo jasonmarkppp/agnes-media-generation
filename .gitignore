@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 环境变量（含 API Key，绝不提交）
+.env
+.env.local
+.env.*.local
+
+# 生成产物
+*.png
+*.jpg
+*.jpeg
+*.mp4
+agnes_image_*.png
+agnes_video_*.mp4
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -12,6 +12,50 @@ author: custom
 
 通过 AGNES AI 平台生成图片和视频内容。
 
+## 安装
+
+### 一键安装
+
+**Windows:**
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+**Mac / Linux:**
+```bash
+bash install.sh
+```
+
+### 手动安装
+
+```bash
+pip install -r requirements.txt
+```
+
+## 配置 API Key
+
+脚本会按以下顺序查找你的 API Key：
+
+1. **环境变量** `AGNES_API_KEY`
+2. **本地文件** `scripts/.env`（推荐）
+
+首次使用前，复制模板并填入你自己的 Key：
+
+```bash
+# Windows
+copy scripts\.env.example scripts\.env
+# Mac / Linux
+cp scripts/.env.example scripts/.env
+```
+
+然后编辑 `scripts/.env`：
+```
+AGNES_API_KEY=sk-你的key
+```
+
+> API Key 获取地址：https://www.agnes-ai.com （登录后进入 API Key 管理页面）
+> 注意：`.env` 已被 `.gitignore` 排除，不会被提交到 Git。
+
 ## 支持的模型
 
 | 类型 | 模型 ID | 说明 | 价格 |
@@ -110,14 +154,9 @@ python scripts/agnes_media.py video "Scenic drone footage" --width 1920 --height
 
 ## 注意事项
 
-1. **代理设置**: 脚本内已处理代理绕过，直接调用 API
-2. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
-3. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
-4. **依赖**: 需要 `requests` 库
-5. **API 额度**: 图片和视频生成目前都免费
-
-## 依赖安装
-
-```bash
-pip install requests
-```
+1. **API Key**: 从环境变量 `AGNES_API_KEY` 或 `scripts/.env` 读取，不硬编码在代码里
+2. **代理设置**: 脚本内已处理代理绕过，直接调用 API
+3. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
+4. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
+5. **依赖**: 需要 `requests` 库（`requirements.txt` 已包含）
+6. **API 额度**: 图片和视频生成目前都免费，但可能随时调整

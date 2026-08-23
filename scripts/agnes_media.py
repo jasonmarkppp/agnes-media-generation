@@ -3,6 +3,7 @@
 AGNES Media Generation Script
 支持图片和视频生成
 """
+import os
 import sys
 import json
 import argparse
@@ -10,9 +11,34 @@ import time
 import requests
 from pathlib import Path
 
-# AGNES API 配置
+# 从环境变量或本地 .env 文件读取 API Key，避免硬编码泄露
+def _load_api_key() -> str:
+    """从环境变量 AGNES_API_KEY 或脚本目录下的 .env 文件读取 API Key。"""
+    # 1. 优先读环境变量
+    key = os.environ.get("AGNES_API_KEY", "").strip()
+    if key:
+        return key
+
+    # 2. 回退到脚本同级的 .env 文件（格式：AGNES_API_KEY=sk-xxx）
+    script_dir = Path(__file__).resolve().parent
+    env_file = script_dir / ".env"
+    if env_file.exists():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, _, v = line.partition("=")
+            if k.strip() == "AGNES_API_KEY" and v.strip():
+                return v.strip()
+
+    raise SystemExit(
+        "未找到 AGNES API Key。请设置环境变量 AGNES_API_KEY，"
+        "或在 scripts/.env 文件中写入 AGNES_API_KEY=sk-xxx"
+    )
+
+API_KEY = _load_api_key()
 HEADERS = {
-    "Authorization": "Bearer sk-jxyWpkJLgRGyes3dUnG0SzX8GchKorxsTZXuSoku44WUWO8E",
+    "Authorization": f"Bearer {API_KEY}",
     "Content-Type": "application/json",
 }
 

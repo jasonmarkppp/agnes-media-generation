@@ -9,50 +9,71 @@
 - **大模型免费**：agnes-2.0-flash 文本生成
 - **任何智能体都能用**：WorkBuddy、Claude Code、Cursor、其他 Agent 框架
 
-## 📦 安装方式
+## 📦 快速安装
 
-### 方式一：手动安装（推荐新手）
+### 一键安装
 
-```bash
-# 创建工作目录
-mkdir -p ~/.workbuddy/skills/agnes-media-generation/scripts
-
-# 复制文件
-# 1. 将 SKILL.md 复制到 ~/.workbuddy/skills/agnes-media-generation/
-# 2. 将 agnes_media.py 复制到 ~/.workbuddy/skills/agnes-media-generation/scripts/
-
-# 安装依赖
-pip install requests
-
-# 重启 WorkBuddy
+**Windows:**
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-### 方式二：GitHub 克隆（推荐开发者）
+**Mac / Linux:**
+```bash
+bash install.sh
+```
+
+### GitHub 克隆（开发者）
 
 ```bash
-# 克隆仓库
-git clone <your-repo-url> ~/.workbuddy/skills/agnes-media-generation
+git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
+  ~/.workbuddy/skills/agnes-media-generation
 
-# 进入目录
 cd ~/.workbuddy/skills/agnes-media-generation
 
-# 安装依赖
-pip install requests
-
-# 重启 WorkBuddy
+# Windows
+powershell -ExecutionPolicy Bypass -File install.ps1
+# Mac / Linux
+bash install.sh
 ```
 
-### 方式三：WorkBuddy 专家技能市场（推荐发布）
+安装脚本会自动：安装依赖 → 生成 `scripts/.env` 配置模板 → 提示你填入 API Key。
 
-1. 打开 WorkBuddy
-2. 点击左侧菜单「专家」
-3. 选择「我的专家」→「创建专家包」
-4. 填写信息并提交审核
-5. 审核通过后，用户可在「专家技能市场」搜索安装
+## 🔑 配置 API Key
 
-详见：[Skill安装说明.md](./Skill安装说明.md)
+脚本按以下顺序查找你的 API Key：
+
+1. **环境变量** `AGNES_API_KEY`
+2. **本地文件** `scripts/.env`（推荐）
+
+首次使用前，复制模板并填入你自己的 Key：
+
+```bash
+# Windows
+copy scripts\.env.example scripts\.env
+# Mac / Linux
+cp scripts/.env.example scripts/.env
+```
+
+编辑 `scripts/.env`：
+```
+AGNES_API_KEY=sk-你的key
+```
+
+> **API Key 获取地址**：https://www.agnes-ai.com （登录后进入 API Key 管理页面）
+> `.env` 已被 `.gitignore` 排除，不会被提交到 Git，安全。
 
 ## 🚀 使用方式
+
+### 命令行使用
+
+```bash
+# 生成图片
+python scripts/agnes_media.py image "prompt描述" --size 1024x1024
+
+# 生成视频
+python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
+```
 
 ### 在 WorkBuddy 中使用
 
@@ -62,22 +83,9 @@ pip install requests
 - "文生图：一只可爱的猫咪"
 - "文生视频：日落时分的海边"
 
-### 命令行使用
-
-```bash
-# 进入 Skill 目录
-cd ~/.workbuddy/skills/agnes-media-generation
-
-# 生成图片
-python scripts/agnes_media.py image "prompt描述" --size 1024x1024
-
-# 生成视频
-python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
-```
-
 ### 在其他智能体中使用
 
-将 `scripts/agnes_media.py` 复制到任意支持自定义工具的 AI 智能体（如 Claude Code、Cursor）即可。
+将整个 skill 目录复制到任意支持自定义工具的 AI 智能体（如 Claude Code、Cursor）即可。
 
 ## 📝 支持的模型
 
@@ -95,10 +103,10 @@ python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
 
 ## ⚠️ 注意事项
 
-1. **代理设置**: 脚本内已处理代理绕过，直接调用 API
-2. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
-3. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
-4. **依赖**: 需要 `requests` 库
+1. **API Key 安全**: 不硬编码在代码里，通过 `.env` 或环境变量注入
+2. **代理设置**: 脚本内已处理代理绕过，直接调用 API
+3. **队列限制**: 视频生成有队列限制，高峰期可能需要等待
+4. **视频等待**: 视频生成需要数十秒，脚本会自动轮询等待
 5. **免费额度**: 图片和视频生成目前都免费，但可能随时调整
 
 ## 📚 文档
@@ -118,5 +126,4 @@ MIT License
 
 ---
 
-*Created by [Your Name]*
 *Last Updated: 2026-08-23*
