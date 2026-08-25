@@ -34,13 +34,17 @@ pip install -r requirements.txt
 
 ## 配置 API Key
 
-脚本会按以下顺序查找你的 API Key：
+**WorkBuddy 用户**：无需配置，Key 已在环境中配置好，直接调用即可。
 
+**命令行/其他智能体用户**：需要先注册获取 API Key：
+1. 访问 [agnes-ai.cn](https://www.agnes-ai.cn) 注册账号
+2. 进入「API Key」页面复制 Key
+
+脚本会按以下顺序查找 API Key：
 1. **环境变量** `AGNES_API_KEY`
-2. **本地文件** `scripts/.env`（推荐）
+2. **本地文件** `scripts/.env`
 
-首次使用前，复制模板并填入你自己的 Key：
-
+配置方法：
 ```bash
 # Windows
 copy scripts\.env.example scripts\.env
@@ -53,7 +57,6 @@ cp scripts/.env.example scripts/.env
 AGNES_API_KEY=sk-你的key
 ```
 
-> API Key 获取地址：https://www.agnes-ai.com （登录后进入 API Key 管理页面）
 > 注意：`.env` 已被 `.gitignore` 排除，不会被提交到 Git。
 
 ## 支持的模型
