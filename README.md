@@ -24,66 +24,23 @@
 
 ---
 
-## 🚀 开始使用
+## 🚀 30 秒开始
 
-### 第 1 步：注册并获取 API Key（1 分钟）
+### 第 1 步：告诉智能体安装
 
-1. 打开 [agnes-ai.cn](https://www.agnes-ai.cn)
-2. 注册账号（支持手机号，**完全免费**）
-3. 进入「API Key」页面，创建一个新的 Key
-4. 复制 Key（格式 `sk-xxx`）
+在任何 AI 智能体（WorkBuddy、Cursor、Claude Code、Codex）中，直接说：
 
-### 第 2 步：配置 API Key
-
-**方式 A：环境变量（推荐）**
-
-```bash
-# Windows PowerShell
-$env:AGNES_API_KEY = "sk-你的key"
-
-# Mac / Linux (bash/zsh)
-export AGNES_API_KEY="sk-你的key"
-```
-
-**方式 B：本地文件**
-
-```bash
-# Windows
-copy scripts\.env.example scripts\.env
-# Mac / Linux
-cp scripts/.env.example scripts/.env
-```
-
-然后编辑 `scripts/.env`，填入你的 Key：
-```
-AGNES_API_KEY=sk-你的key
-```
-
----
-
-### 方式一：在 WorkBuddy 里用
-
-```bash
-git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
-  ~/.workbuddy/skills/agnes-media-generation
-```
-
-重启 WorkBuddy，然后直接对话：
-> "帮我生成一张夕阳下的雪山图片"
-> "生成一个猫咪在沙滩散步的视频"
-
-搞定 🎉
-
----
-
-### 方式二：Cursor / Claude Code / Codex
-
-直接在对话里说：
 > "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-智能体会自动完成安装和配置。**前提：已经设置好 API Key 环境变量。**
+### 第 2 步：提供 API Key
 
-如果智能体提示缺少 Key，按上面的方式设置即可。
+智能体会询问你的 API Key，你去 [agnes-ai.cn](https://www.agnes-ai.cn) 免费获取一个就行。
+
+### 第 3 步：开始使用
+
+搞定！直接对话即可：
+- "生成一张夕阳下的雪山图片"
+- "生成一个猫咪在沙滩散步的视频"
 
 ---
 
@@ -125,23 +82,17 @@ git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
 **Q：真的完全免费吗？**
 A：对，图片和视频现在都是 $0，注册就能用。
 
-**Q：我在 WorkBuddy 里需要配 Key 吗？**
-A：需要。先设置环境变量 `AGNES_API_KEY`，Skill 才能调用 API。
+**Q：我去哪里获取 API Key？**
+A：[agnes-ai.cn](https://www.agnes-ai.cn) → 注册 → API Key 页面创建，完全免费。
 
-**Q：Codex 提示找不到 API Key 怎么办？**
-A：在 Codex 所在的终端设置环境变量：
-```powershell
-$env:AGNES_API_KEY = "sk-你的key"
-```
-
-**Q：我去哪里注册？**
-A：[agnes-ai.cn](https://www.agnes-ai.cn) → 注册 → API Key 页面复制 Key。
+**Q：智能体会帮我配置吗？**
+A：会。安装完 Skill 后，智能体会主动询问你的 API Key，帮你填好。
 
 **Q：生成的图/视频能商用吗？**
 A：个人学习可以使用，商业用途请参考 agnes-ai.cn 服务条款。
 
 **Q：报错了怎么办？**
-A：90% 是 Key 问题，检查 Key 是否正确、前后是否有空格。
+A：90% 是 Key 问题，检查一下 Key 是否正确（以 `sk-` 开头）。
 
 ---
 
