@@ -26,24 +26,64 @@
 
 ## 🚀 开始使用
 
-### 方式一：在 WorkBuddy 里直接用（最简单）
+### 第 1 步：注册并获取 API Key（1 分钟）
 
-如果你已经在用 **WorkBuddy**，装好这个 Skill 之后**什么都不用配**，直接说话就行：
+1. 打开 [agnes-ai.cn](https://www.agnes-ai.cn)
+2. 注册账号（支持手机号，**完全免费**）
+3. 进入「API Key」页面，创建一个新的 Key
+4. 复制 Key（格式 `sk-xxx`）
 
+### 第 2 步：配置 API Key
+
+**方式 A：环境变量（推荐）**
+
+```bash
+# Windows PowerShell
+$env:AGNES_API_KEY = "sk-你的key"
+
+# Mac / Linux (bash/zsh)
+export AGNES_API_KEY="sk-你的key"
+```
+
+**方式 B：本地文件**
+
+```bash
+# Windows
+copy scripts\.env.example scripts\.env
+# Mac / Linux
+cp scripts/.env.example scripts/.env
+```
+
+然后编辑 `scripts/.env`，填入你的 Key：
+```
+AGNES_API_KEY=sk-你的key
+```
+
+---
+
+### 方式一：在 WorkBuddy 里用
+
+```bash
+git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
+  ~/.workbuddy/skills/agnes-media-generation
+```
+
+重启 WorkBuddy，然后直接对话：
 > "帮我生成一张夕阳下的雪山图片"
 > "生成一个猫咪在沙滩散步的视频"
 
-搞定，就这么简单 🎉
+搞定 🎉
 
 ---
 
 ### 方式二：Cursor / Claude Code / Codex
 
 直接在对话里说：
-
 > "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-它会自动搞定。如果需要 API Key，会引导你去 [agnes-ai.cn](https://www.agnes-ai.cn) 免费获取。
+智能体会自动完成安装和配置。**前提：已经设置好 API Key 环境变量。**
+
+如果智能体提示缺少 Key，按上面的方式设置即可。
 
 ---
 
@@ -71,13 +111,12 @@
 
 ## ⚠️ 说点实在的
 
-天下没有完美的免费午餐，这个工具也一样：
-
 - **画质一般** —— 够用，但不是电影级，别拿它做商业大片。
 - **高峰期要排队** —— 视频生成有时会限流，多等一会儿就好。
 - **免费可能随时变** —— 现在免费，以后说不准，且用且珍惜。
 
-**适合谁？** 想体验 AI 创作的学生、想给内容配图的自媒体、想快速出 Demo 的开发者。**不适合谁？** 追求顶级画质的专业团队。
+**适合谁？** 想体验 AI 创作的学生、想给内容配图的自媒体、想快速出 Demo 的开发者。
+**不适合谁？** 追求顶级画质的专业团队。
 
 ---
 
@@ -87,19 +126,22 @@
 A：对，图片和视频现在都是 $0，注册就能用。
 
 **Q：我在 WorkBuddy 里需要配 Key 吗？**
-A：不需要。Skill 安装后直接调用即可，Key 已在环境里配置好。
+A：需要。先设置环境变量 `AGNES_API_KEY`，Skill 才能调用 API。
 
-**Q：命令行使用时怎么配 Key？**
-A：编辑 `scripts/.env` 填入你的 Key，或者设置环境变量 `AGNES_API_KEY`。
+**Q：Codex 提示找不到 API Key 怎么办？**
+A：在 Codex 所在的终端设置环境变量：
+```powershell
+$env:AGNES_API_KEY = "sk-你的key"
+```
 
 **Q：我去哪里注册？**
 A：[agnes-ai.cn](https://www.agnes-ai.cn) → 注册 → API Key 页面复制 Key。
 
 **Q：生成的图/视频能商用吗？**
-A：建议去 [agnes-ai.cn](https://www.agnes-ai.cn) 看下他们的服务条款再决定。
+A：个人学习可以使用，商业用途请参考 agnes-ai.cn 服务条款。
 
 **Q：报错了怎么办？**
-A：90% 是 Key 没填对，检查一下 `scripts/.env` 里的 Key 有没有多空格、少字符。
+A：90% 是 Key 问题，检查 Key 是否正确、前后是否有空格。
 
 ---
 

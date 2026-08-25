@@ -1,30 +1,77 @@
 # AGNES Media Generation Skill - 安装说明
 
-## 📦 方式一：WorkBuddy 用户（推荐，零配置）
+## 📦 方式一：WorkBuddy 用户
 
-如果你是 **WorkBuddy 用户**，装好 Skill 之后**直接就能用**，无需手动配置 API Key：
+### 配置 API Key（必须）
+
+**方法 A：环境变量（推荐，所有智能体通用）**
+
+```bash
+# Windows PowerShell
+$env:AGNES_API_KEY = "sk-你的key"
+
+# Mac / Linux (bash/zsh)
+export AGNES_API_KEY = "sk-你的key"
+```
+
+**方法 B：本地文件（仅命令行用户）**
+
+```bash
+# Windows
+copy scripts\.env.example scripts\.env
+# Mac / Linux
+cp scripts/.env.example scripts/.env
+```
+
+然后编辑 `scripts/.env`：
+```
+AGNES_API_KEY=sk-你的key
+```
+
+### 安装 Skill
 
 ```bash
 git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
   ~/.workbuddy/skills/agnes-media-generation
 ```
 
-重启 WorkBuddy，然后直接对话：
+### 测试
 
+重启 WorkBuddy，然后对话：
 > "生成一张赛博朋克雨夜城市图片"
-> "生成一个猫咪在沙滩散步的视频"
 
-✅ 开箱即用，Key 已在环境中配置好。
+✅ 搞定！
 
 ---
 
 ## 📦 方式二：Cursor / Claude Code / Codex
 
-直接在智能体里说：
+### 配置 API Key（必须）
 
+这些智能体不支持配置文件加载，**必须使用环境变量**：
+
+**临时设置（当前终端会话）：**
+```bash
+# Windows PowerShell
+$env:AGNES_API_KEY = "sk-你的key"
+
+# Mac / Linux
+export AGNES_API_KEY = "sk-你的key"
+```
+
+**永久设置（Windows）：**
+1. 右键「此电脑」→ 属性 → 高级系统设置
+2. 环境变量 → 系统变量 → 新建
+3. 变量名：`AGNES_API_KEY`
+4. 变量值：`sk-你的key`
+5. 重启智能体
+
+### 安装 Skill
+
+直接在智能体里说：
 > "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-它会自动搞定。如果需要 API Key，会引导你去 [agnes-ai.cn](https://www.agnes-ai.cn) 免费获取。
+它会自动搞定。
 
 ---
 
@@ -39,7 +86,7 @@ git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
        └── agnes_media.py
    ```
 3. 安装依赖：`pip install requests`
-4. 配置 API Key（见方式二）
+4. 配置 API Key（见方式一或方式二）
 5. 重启 WorkBuddy 即可使用
 
 ---
@@ -50,6 +97,7 @@ git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
 agnes-media-generation/
 ├── SKILL.md              # 技能说明（WorkBuddy 读取）
 ├── README.md             # 使用文档
+├── requirements.txt      # Python 依赖
 ├── scripts/
 │   ├── agnes_media.py    # Python 主脚本
 │   └── .env.example      # API Key 配置模板
@@ -60,7 +108,7 @@ agnes-media-generation/
 
 ## 🔧 使用方式
 
-### 在 WorkBuddy 中（零配置）
+### 在 WorkBuddy 中
 
 直接对话，例如：
 - "生成一张赛博朋克城市的图片"
@@ -82,9 +130,7 @@ python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
 
 ## ⚠️ 注意事项
 
-1. **API Key 配置**
-   - **WorkBuddy 用户**：已内置 Key，无需配置，直接调用
-   - **其他智能体用户**：智能体会引导你注册获取
+1. **API Key 必须配置**：所有智能体都需要先设置 `AGNES_API_KEY` 环境变量才能使用
 2. **代理绕过**：脚本已处理，自动绕过系统代理
 3. **队列限制**：视频生成有队列限制，高峰期可能需要等待
 4. **国内直连**：使用 `.cn` 节点，国内访问稳定，无需梯子
@@ -93,17 +139,20 @@ python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
 
 ## 📞 常见问题
 
-### Q: 我在 WorkBuddy 里还需要配 Key 吗？
-A: **不需要**。Key 已在环境中配置好，直接调用 Skill 即可。
+### Q: 为什么 Codex 提示缺少 API Key？
+A: 在 Codex 所在的终端设置环境变量：
+```powershell
+$env:AGNES_API_KEY = "sk-你的key"
+```
 
 ### Q: 我去哪里注册 API Key？
-A: [agnes-ai.cn](https://www.agnes-ai.cn) → 注册 → API Key 页面复制，完全免费。
+A: [agnes-ai.cn](https://www.agnes-ai.cn) → 注册 → API Key 页面创建，完全免费。
 
 ### Q: 安装后提示找不到 Skill？
 A: 重启 WorkBuddy，确保文件结构正确（SKILL.md 和 scripts/ 在同级目录）。
 
 ### Q: 生成图片/视频失败？
-A: 检查网络连接，可能是队列已满或 API 临时故障。
+A: 检查 API Key 是否正确，网络是否通畅。
 
 ### Q: 可以商用吗？
-A: 个人学习和练手可以使用，商业用途请参考 [agnes-ai.cn](https://www.agnes-ai.cn) 服务条款。
+A: 个人学习和练手可以使用，商业用途请参考 agnes-ai.cn 服务条款。
