@@ -27,7 +27,7 @@ if [ ! -f "$ENV_FILE" ]; then
     echo "已创建 scripts/.env 配置文件。"
     echo "请编辑该文件，填入你的 AGNES API Key："
     echo "  AGNES_API_KEY=sk-你的key"
-    echo "获取地址：https://www.agnes-ai.com"
+    echo "获取地址：https://www.agnes-ai.cn"
 else
     echo "已检测到 scripts/.env，跳过配置。"
 fi

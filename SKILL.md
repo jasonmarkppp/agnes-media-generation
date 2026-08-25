@@ -65,9 +65,9 @@ AGNES_API_KEY=sk-你的key
 
 ## API 端点
 
-- **图片生成**: `POST /v1/images/generations`
-- **视频生成**: `POST /v1/videos`
-- **状态查询**: `GET /agnesapi?video_id=<VIDEO_ID>`
+- **图片生成**: `POST https://apihub.agnes-ai.cn/v1/images/generations`
+- **视频生成**: `POST https://apihub.agnes-ai.cn/v1/videos`
+- **状态查询**: `GET https://apihub.agnes-ai.cn/agnesapi?video_id=<VIDEO_ID>`
 
 ## 使用方式
 

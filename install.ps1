@@ -29,7 +29,7 @@ if (-not (Test-Path $envFile)) {
     Write-Host "已创建 scripts\.env 配置文件。" -ForegroundColor Yellow
     Write-Host "请编辑该文件，填入你的 AGNES API Key：" -ForegroundColor Yellow
     Write-Host "  AGNES_API_KEY=sk-你的key" -ForegroundColor White
-    Write-Host "获取地址：https://www.agnes-ai.com" -ForegroundColor Cyan
+    Write-Host "获取地址：https://www.agnes-ai.cn" -ForegroundColor Cyan
 } else {
     Write-Host "已检测到 scripts\.env，跳过配置。" -ForegroundColor Green
 }

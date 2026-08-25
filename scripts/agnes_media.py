@@ -67,7 +67,7 @@ def generate_image(prompt: str, model: str = "agnes-image-2.0-flash",
         "n": n,
         "size": size,
     }
-    result = make_request("POST", "https://apihub.agnes-ai.com/v1/images/generations", data=data)
+    result = make_request("POST", "https://apihub.agnes-ai.cn/v1/images/generations", data=data)
 
     if "error" in result:
         return result
@@ -105,7 +105,7 @@ def generate_video(prompt: str, model: str = "agnes-video-v2.0",
         "num_frames": num_frames,
         "frame_rate": frame_rate,
     }
-    result = make_request("POST", "https://apihub.agnes-ai.com/v1/videos", data=data)
+    result = make_request("POST", "https://apihub.agnes-ai.cn/v1/videos", data=data)
 
     if "error" in result:
         return result
@@ -120,7 +120,7 @@ def generate_video(prompt: str, model: str = "agnes-video-v2.0",
     start_time = time.time()
     while time.time() - start_time < max_wait:
         time.sleep(5)
-        status_result = make_request("GET", "https://apihub.agnes-ai.com/agnesapi",
+        status_result = make_request("GET", "https://apihub.agnes-ai.cn/agnesapi",
                                      params={"video_id": video_id})
 
         if "error" in status_result:
