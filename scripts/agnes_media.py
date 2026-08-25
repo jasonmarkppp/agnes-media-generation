@@ -58,7 +58,7 @@ def make_request(method: str, url: str, data: dict = None, params: dict = None) 
         return {"error": response.text, "status_code": response.status_code}
     return response.json()
 
-def generate_image(prompt: str, model: str = "agnes-image-2.0-flash",
+def generate_image(prompt: str, model: str = "agnes-image-2.1-flash",
                    size: str = "1024x1024", n: int = 1, output_dir: str = ".") -> dict:
     """Generate image using AGNES API."""
     data = {
@@ -159,7 +159,7 @@ def main():
     # Image command
     img_parser = subparsers.add_parser("image", help="Generate image")
     img_parser.add_argument("prompt", help="Image description")
-    img_parser.add_argument("--model", "-m", default="agnes-image-2.0-flash")
+    img_parser.add_argument("--model", "-m", default="agnes-image-2.1-flash")
     img_parser.add_argument("--size", "-s", default="1024x1024")
     img_parser.add_argument("--n", "-n", type=int, default=1)
     img_parser.add_argument("--output-dir", "-o", default=".")

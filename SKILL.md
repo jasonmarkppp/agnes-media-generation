@@ -2,7 +2,7 @@
 name: agnes-media-generation
 description: >
   通过 AGNES AI API 生成图片和视频。
-  支持文生图（agnes-image-2.0-flash，免费）和文生视频（agnes-video-v2.0，免费）。
+  支持文生图（agnes-image-2.1-flash，免费）和文生视频（agnes-video-v2.0，免费）。
   触发词：生成图片、生成视频、文生图、文生视频、agnes。
 version: 1.0.0
 author: custom
@@ -49,7 +49,7 @@ AGNES_API_KEY=sk-你的key
 
 | 类型 | 模型 ID | 说明 | 价格 |
 |------|---------|------|------|
-| 图片生成 | `agnes-image-2.0-flash` | 文生图，快速高质量 | **免费** |
+| 图片生成 | `agnes-image-2.1-flash` | 文生图，快速高质量 | **免费** |
 | 视频生成 | `agnes-video-v2.0` | 文生视频，免费！ | **免费** |
 
 ## API 端点
