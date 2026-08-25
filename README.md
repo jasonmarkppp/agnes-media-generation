@@ -37,62 +37,13 @@
 
 ---
 
-### 方式二：命令行独立使用
+### 方式二：Cursor / Claude Code / Codex
 
-如果你是开发者，想在 **Cursor / Claude Code / 其他智能体** 里用，需要先拿一个免费的 API Key：
+直接在对话里说：
 
-#### 第 1 步：注册并获取 API Key（1 分钟）
+> "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-1. 打开 [agnes-ai.cn](https://www.agnes-ai.cn)
-2. 注册账号（支持手机号注册）
-3. 进入「API Key」页面，复制你的 Key（格式 `sk-xxx`）
-4. Key **完全免费**，无限次调用
-
-#### 第 2 步：克隆仓库
-
-```bash
-git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
-  ~/.workbuddy/skills/agnes-media-generation
-```
-
-#### 第 3 步：一键安装依赖
-
-```bash
-cd ~/.workbuddy/skills/agnes-media-generation
-
-# Windows 用户
-powershell -ExecutionPolicy Bypass -File install.ps1
-
-# Mac / Linux 用户
-bash install.sh
-```
-
-#### 第 4 步：配置 API Key
-
-安装脚本会自动创建 `scripts/.env`，打开它填入你的 Key：
-
-```
-AGNES_API_KEY=sk-你的key
-```
-
-或者你也可以设置环境变量（推荐）：
-```bash
-# Windows (PowerShell)
-$env:AGNES_API_KEY = "sk-你的key"
-
-# Mac / Linux (bash/zsh)
-export AGNES_API_KEY="sk-你的key"
-```
-
-搞定！现在可以直接用了：
-
-```bash
-# 生成图片
-python scripts/agnes_media.py image "一张赛博朋克雨夜城市"
-
-# 生成视频
-python scripts/agnes_media.py video "一只猫在沙滩散步"
-```
+它会自动搞定。如果需要 API Key，会引导你去 [agnes-ai.cn](https://www.agnes-ai.cn) 免费获取。
 
 ---
 

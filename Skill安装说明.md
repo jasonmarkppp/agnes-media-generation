@@ -18,59 +18,13 @@ git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
 
 ---
 
-## 📦 方式二：命令行 / 其他智能体用户
+## 📦 方式二：Cursor / Claude Code / Codex
 
-如果你想在 **Cursor / Claude Code / 其他 AI 智能体** 里用，需要自己注册获取 API Key：
+直接在智能体里说：
 
-### 第 1 步：注册并获取 API Key
+> "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-1. 打开 [agnes-ai.cn](https://www.agnes-ai.cn)
-2. 注册账号（支持手机号，**免费**）
-3. 进入「API Key」页面，复制 Key（格式 `sk-xxx`）
-
-### 第 2 步：克隆仓库
-
-```bash
-git clone https://github.com/jasonmarkppp/agnes-media-generation.git \
-  ~/.workbuddy/skills/agnes-media-generation
-```
-
-### 第 3 步：一键安装
-
-```bash
-cd ~/.workbuddy/skills/agnes-media-generation
-
-# Windows
-powershell -ExecutionPolicy Bypass -File install.ps1
-# Mac / Linux
-bash install.sh
-```
-
-### 第 4 步：配置 API Key
-
-安装脚本会自动创建 `scripts/.env`，填入你的 Key：
-
-```
-AGNES_API_KEY=sk-你的key
-```
-
-或者设置环境变量（推荐）：
-```bash
-# Windows PowerShell
-$env:AGNES_API_KEY = "sk-你的key"
-# Mac / Linux
-export AGNES_API_KEY="sk-你的key"
-```
-
-### 第 5 步：使用
-
-```bash
-# 生成图片
-python scripts/agnes_media.py image "prompt描述"
-
-# 生成视频
-python scripts/agnes_media.py video "prompt描述"
-```
+它会自动搞定。如果需要 API Key，会引导你去 [agnes-ai.cn](https://www.agnes-ai.cn) 免费获取。
 
 ---
 
@@ -85,7 +39,7 @@ python scripts/agnes_media.py video "prompt描述"
        └── agnes_media.py
    ```
 3. 安装依赖：`pip install requests`
-4. 配置 API Key（见方式二第 4 步）
+4. 配置 API Key（见方式二）
 5. 重启 WorkBuddy 即可使用
 
 ---
@@ -130,7 +84,7 @@ python scripts/agnes_media.py video "prompt描述" --width 1152 --height 768
 
 1. **API Key 配置**
    - **WorkBuddy 用户**：已内置 Key，无需配置，直接调用
-   - **命令行用户**：需要自行注册获取 Key，填入 `scripts/.env` 或环境变量
+   - **其他智能体用户**：智能体会引导你注册获取
 2. **代理绕过**：脚本已处理，自动绕过系统代理
 3. **队列限制**：视频生成有队列限制，高峰期可能需要等待
 4. **国内直连**：使用 `.cn` 节点，国内访问稳定，无需梯子

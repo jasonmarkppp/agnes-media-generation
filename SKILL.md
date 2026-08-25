@@ -14,20 +14,6 @@ author: custom
 
 ## 安装
 
-### 一键安装
-
-**Windows:**
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
-
-**Mac / Linux:**
-```bash
-bash install.sh
-```
-
-### 手动安装
-
 ```bash
 pip install -r requirements.txt
 ```
@@ -74,52 +60,16 @@ AGNES_API_KEY=sk-你的key
 
 ## 使用方式
 
-### 图片生成
+在 **WorkBuddy、Cursor、Claude Code、Codex** 等任意智能体中，直接说：
 
-```bash
-python scripts/agnes_media.py image "prompt描述" [选项]
-```
+> "帮我安装这个 Skill：https://github.com/jasonmarkppp/agnes-media-generation"
 
-**参数:**
-- `prompt`: 图片描述（必填）
-- `--model`, `-m`: 模型（默认 agnes-image-2.0-flash）
-- `--size`, `-s`: 尺寸（默认 1024x1024，可选 1024x1536, 1536x1024）
-- `--n`: 生成数量（默认 1）
-- `--output-dir`, `-o`: 输出目录（默认当前目录）
-
-**示例:**
-```bash
-# 生成风景图
-python scripts/agnes_media.py image "A beautiful mountain landscape at sunset"
-
-# 生成多图
-python scripts/agnes_media.py image "Abstract art" --n 2 --size 1024x1536
-```
-
-### 视频生成
-
-```bash
-python scripts/agnes_media.py video "prompt描述" [选项]
-```
-
-**参数:**
-- `prompt`: 视频描述（必填）
-- `--model`, `-m`: 模型（默认 agnes-video-v2.0）
-- `--width`, `-W`: 宽度（默认 1152）
-- `--height`, `-H`: 高度（默认 768）
-- `--frames`, `-f`: 帧数（默认 121，需满足 8n+1 规则，最大 441）
-- `--fps`: 帧率（默认 24）
-- `--max-wait`: 最大等待时间（秒，默认 180）
-- `--output-dir`, `-o`: 输出目录（默认当前目录）
-
-**示例:**
-```bash
-# 文生视频
-python scripts/agnes_media.py video "A cat walking on the beach at sunset"
-
-# 自定义尺寸
-python scripts/agnes_media.py video "Scenic drone footage" --width 1920 --height 1080
-```
+它会自动搞定。安装完成后直接对话即可：
+- "生成一张赛博朋克城市的图片"
+- "生成一个猫咪在沙滩散步的视频"
+它会自动完成安装和配置。安装完成后，直接对话即可：
+- "生成一张赛博朋克城市的图片"
+- "生成一个猫咪在沙滩散步的视频"
 
 ## 输出格式
 
